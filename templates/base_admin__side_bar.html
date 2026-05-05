@@ -1,0 +1,315 @@
+<div style="background-color: #FFFFFF; font-family: 'Inter', 'Red Hat Display', Arial, Helvetica, sans-serif;font-weight: 430;
+    font-style: normal;">
+<ul class="nav pcoded-inner-navbar">
+    <!-- Profile Section -->
+    <li class="nav-item pcoded-menu-caption pt-5 mt-2">
+        <div class="profile">
+            <span style="display:inline-block; width:50px; height:50px; border-radius:50%; background:#f0f0f0; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#bdbdbd" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M12 14c-5 0-8 2.5-8 4.5V21h16v-2.5c0-2-3-4.5-8-4.5z"/>
+                </svg> -->
+				<img src="/static/images/Ria Sharma Profile Photo.png" alt="Profile" />
+            </span>
+            <div class="profile-info">
+                <span class="name" style="color:black">Ria Sharma</span>
+                <span class="email">sharmaria21@gmail.com</span>
+            </div> 
+        </div>
+    </li>
+
+    <!-- Report Section -->
+     <div class="mb-1" style="width:100%; display:flex;align-items: end; font-size: 14px;">
+         <li class="ml-4" >REPORT</li>
+     </div>
+     
+    <li class='ml-4 mt-1 {% if page == "Dashboard" %} sidebar-active {% endif %}' style="width: 100%; font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('dashboard' ) }}" class="" style="color:black;text-decoration:none;">
+            <span class="pcoded-micon">
+                <img src="/static/images/team_dashboard.png" alt="Overview" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+            </span>
+            <span class="pcoded-mtext" style="font-size: 14px;">Overview</span>
+        </a>
+    </li>
+
+    <li class='ml-4 {% if page == "Team Reports" %} sidebar-active {% endif %}' style="width: 100%; font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('alert') }}" style="color:black;text-decoration:none;">
+            <span class="pcoded-micon">
+                <img src="/static/images/Vector.png" alt="Overview" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+            </span>
+            Production Status
+        </a>
+    </li>
+
+    <li class='ml-4 {% if page == "New Walk-Ins" %} sidebar-active {% endif %}' style="width: 100%;font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('alert2') }}" style="color:black;text-decoration:none;">
+            <span class="pcoded-micon">
+                <img src="/static/images/Group 289335.png" alt="Overview" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+            </span>
+                Transit Record
+        </a>
+    </li>
+     <li class='ml-4 {% if page == "Loyalty Program" %} sidebar-active {% endif %}' style="width: 100%; font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('alert3') }}" style="color:black;text-decoration:none;">
+            <span class="pcoded-micon">
+                <img src="/static/images/LoyaltyProgram_icon.png" alt="Overview" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+            </span>
+                Safety Report
+        </a>
+    </li>
+   
+    <li class='ml-4 {% if page == "Repeat Visits" %} sidebar-active {% endif %}' style="width: 100%; font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('alert4') }}" style="color:black;text-decoration:none;">
+            <span class="pcoded-micon">
+                <img src="/static/images/RepeatVisits_icon.png" alt="Overview" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+            </span>
+                Inventory
+        </a>
+    </li>
+
+
+
+    <!-- Preferences Section -->
+     <div class="mb-1" style="width:100%; display:flex;align-items: end;font-size: 14px; font-weight: 500;">
+         <li class="ml-4" >PREFERENCES</li>
+     </div>
+
+    <li class=" ml-4 mt-2 nav-item {% if page == 'Profile' %} sidebar-active {% endif %}" title="See & Edit Your Profile" style="width: 100%;font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('profile')}}" class="">
+            <!-- <span class="pcoded-micon"><i class="feather icon-user m-r-5"></i></span> -->
+             <span><img src="/static/images/account_circle.png" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;" alt=""></span>
+            <span class="" style="color:black;text-decoration:none;">Profile</span>
+        </a>
+    </li>
+
+    <li class=" ml-4 nav-item {% if page == 'Settings' %} sidebar-active {% endif %}" style="width: 100%; font-size: 14px; font-weight: 500;">
+        <a href="{{ url_for('settings_page')}}" class="has-ripple">
+            <!-- <span class="pcoded-micon"><i class="feather icon-settings m-r-5"></i></span> -->
+             <span><img src="/static/images/settings_icon.png" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;" alt=""></span>
+            <span class="pcoded-mtext" style="color:black;text-decoration:none;">Settings</span>
+        </a>
+    </li>
+</ul>
+
+<!-- Footer Image at the Bottom -->
+<div class="sidebar-bottom-image">
+    <img src="/static/images/Group 1.png" alt="Footer Image">
+</div>
+
+<!-- Argus Logo -->
+<div class="argus-logo">
+    <img src="/static/images/Argus Updated Logo (2).png" alt="Argus Logo">
+    <p>Need help ?</p>
+</div>
+
+</div>
+<!-- CSS Styles -->
+<style>
+.nav.pcoded-inner-navbar {
+    /* border: 2px solid green; */
+    position: relative;
+    /* position: fixed; */
+    min-height: 90vh;
+    /* height:100vh; */
+}
+
+/* Profile Section */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding-left: 15px;
+}
+
+.profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-info .name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.profile-info .email {
+    font-size: 12px;
+    color: #767474;
+}
+
+/* Bottom Image */
+.sidebar-bottom-image {
+    margin-top: 50px;
+    /* border:2px solid green; */
+    position: relative;
+    /* bottom: 100px; */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+}
+
+.sidebar-bottom-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+/* Active sidebar item color */
+.nav-item.active, .nav-item.active > a, li.active, li.active > a {
+    /* background: rgba(209, 248, 255, 0.3) !important; */
+    background: #f1fdff !important;
+    border-radius: 12px;
+    /* border: 2px solid green; */
+}
+.argus-logo{
+    display: flex;
+    /* border: 2px solid green; */
+    justify-content: space-between;
+    margin-top: 20px;
+}
+.argus-logo img {
+    max-width: 40%;
+    height: auto;
+}
+.argus-logo p {
+    align-self: center;
+    font-size: 11px;
+    color: black;
+    margin-right: 10px;
+}
+
+</style>
+<style>
+    /* Custom Active Style for Sidebar Only */
+.pcoded-inner-navbar li.sidebar-active,
+.pcoded-inner-navbar li.sidebar-active > a {
+    background: #f2fdff !important;
+    /* background: greenyellow !important; */
+    border-radius: 3px;
+    color: #535e60 !important;
+    /* color: red !important; */
+    height: 34px;
+}
+
+/* Override icon colors if needed */
+.pcoded-inner-navbar li.sidebar-active img {
+    filter: brightness(0) saturate(100%);
+}
+</style>
+<script>
+document.querySelectorAll('.pcoded-inner-navbar li a').forEach(link => {
+    link.addEventListener('click', function() {
+        // Remove active class from all items
+        document.querySelectorAll('.pcoded-inner-navbar li').forEach(li => {
+            li.classList.remove('sidebar-active');
+        });
+        // Add active class to the clicked item's parent <li>
+        this.parentElement.classList.add('sidebar-active');
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+<!-- <ul class="nav pcoded-inner-navbar ">
+					<li class="nav-item pcoded-menu-caption pt-5 mt-2">
+						<div class="profile">
+					<img src="/static/images/Ria Sharma Profile Photo.png" alt="Profile" />
+					<div class="profile-info">
+						<span class="name" style="color:black">Ria Sharma</span>
+						<span class="email">sharmaria21@gmail.com</span>
+					</div>
+					</div>
+					<style>
+						.profile {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					margin-bottom: 30px;
+					}
+
+					.profile img {
+					width: 50px;
+					height: 50px;
+					border-radius: 50%;
+					}
+
+					.profile-info {
+					display: flex;
+					flex-direction: column;
+					}
+
+					.profile-info .name {
+					font-weight: bold;
+					font-size: 16px;
+					}
+
+					.profile-info .email {
+					font-size: 12px;
+					color: gray;
+					}
+					</style>
+					   
+					</li>
+					<li class="pl-4">
+						REPORT
+					</li>
+					<li class='nav-item {% if page == "Dashboard" %} active {% endif %} mt-2'>
+					    <a href="{{ url_for('dashboard' ) }}" class="nav-link " style="color:black"><span class="pcoded-micon"><i class="feather icon-home"></i></span><span class="pcoded-mtext">Overview</span></a>
+					</li>
+
+                    
+					<li {% if page_option == 'Alert' %} class="active" {% endif %}>
+						<a href="{{ url_for('alert') }}" style="color:black">
+							<span class="pcoded-micon"> <i class="feather icon-bar-chart-2 m-r-5" ></i></span>Production Status
+						</a>
+					</li>
+					<li {% if page_option == 'Alert' %} class="active" {% endif %}>
+						<a href="{{ url_for('alert2') }}" style="color:black">
+							<span class="pcoded-micon"><i class="feather icon-trending-up m-r-5"></i></span>Transit Record
+						</a>
+					</li>
+					<li {% if page_option == 'Alert' %} class="active" {% endif %}>
+						<a href="{{ url_for('alert3') }}" style="color:black">
+							<span class="pcoded-micon"><i class="feather icon-clipboard m-r-5"></i></span> Safety Report
+						</a>
+					</li>	
+					<li {% if page_option == 'Alert' %} class="active" {% endif %}>
+						<a href="{{ url_for('alert4') }}" style="color:black">
+							<span class="pcoded-micon"><i class="feather icon-box m-r-5"></i></span> Inventory
+						</a>
+					</li>
+					
+
+
+					
+				
+					<li class="pl-4 mt-5">
+						PREFERENCES
+					</li>
+
+					<li class="nav-item {% if page == 'Profile' %} active{% endif %} mt-2" title="See & Edit Your Profile">
+					    <a href="{{ url_for('profile')}}" class="nav-link "><span class="pcoded-micon"><i class="feather icon-user m-r-5"></i></span><span class="pcoded-mtext" style="color:black">Profile</span></a>
+					</li>
+					  <li class="nav-item {% if page == 'Setting' %} active {% endif %}">
+					    <a  href="{{ url_for('settings_page')}}" class="nav-link has-ripple"><span class="pcoded-micon"><i class="feather icon-settings m-r-5"></i></span><span class="pcoded-mtext" style="color:black">Setting</span><span class="ripple ripple-animate" style="height: 210px; width: 210px; animation-duration: 0.7s; animation-timing-function: linear; background: rgb(70, 128, 255); opacity: 0.4; top: -76.5px; left: 79px;"></span></a>
+					</li>
+                    <li class="nav-item">
+					    <a href="{{ url_for('dropsession')}}" class="nav-link "><span class="pcoded-micon"><i class="feather icon-log-out m-r-5"></i></span><span class="pcoded-mtext" style="color:black">Log Out</span></a>
+					</li> 
+
+
+				</ul>
+
+		 -->

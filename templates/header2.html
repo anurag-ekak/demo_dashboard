@@ -1,0 +1,623 @@
+<body>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #e7e6e5;
+    }
+
+    /* === Basic Layout Utility Classes === */
+    .margin-top-4 {
+      margin-top: 1.5rem;
+    }
+
+    .margin-bottom-3 {
+      margin-bottom: 1rem;
+    }
+
+    .padding-3 {
+      padding: 1rem;
+    }
+
+    .margin-start-1 {
+      margin-left: 0.25rem;
+    }
+
+    .padding-end-5 {
+      padding-right: 1.5rem;
+    }
+
+    .rounded-4 {
+      border-radius: 1rem;
+    }
+
+    .border-0 {
+      border: none;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-content-between {
+      justify-content: space-between;
+    }
+
+    .justify-content-end {
+      justify-content: flex-end;
+    }
+
+    .align-items-center {
+      align-items: center;
+    }
+
+    .position-absolute {
+      position: absolute;
+    }
+
+    .top-0 {
+      top: 0;
+    }
+
+    .start-100 {
+      left: 100%;
+    }
+
+    .translate-middle {
+      transform: translate(-50%, -50%);
+    }
+
+    .rounded-pill {
+      border-radius: 50rem;
+    }
+
+    .custom-bg-danger {
+      background-color: #dc3545;
+      color: #fff;
+    }
+
+    .bg-success {
+      background-color: #198754;
+      color: #fff;
+    }
+
+    .bg-secondary {
+      background-color: #6c757d;
+      color: #fff;
+    }
+
+    .text-muted {
+      color: #6c757d;
+    }
+
+    /* === Header Section === */
+    .header-wrapper {
+      /* margin-top: 50px; */
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* === Search Box === */
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 210px;
+      padding: 8px 35px 8px 14px;
+      border: 1px solid #adadad;
+      border-radius: 25px;
+      font-size: 13px;
+      color: #374151;
+      background: #fafafa;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #000000;
+      background: #ffffff;
+    }
+
+    .search-input::placeholder {
+      color: #7a818d;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-45%);
+      color: #6b7280;
+      pointer-events: none;
+      width: 24px;
+      height: 19px;
+    }
+
+    /* === Buttons === */
+    .download-btn {
+      padding: 8px 20px;
+      background: #0a6966;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .download-btn:hover {
+      background: #0f766e;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fcd34d;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .icon-button:hover {
+      background: #fbbf24;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(252, 211, 77, 0.3);
+    }
+
+    .icon-button svg {
+      width: 18px;
+      height: 18px;
+      stroke: white;
+      fill: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35em 0.65em;
+      font-size: 0.75em;
+      font-weight: 600;
+      border-radius: 0.25rem;
+    }
+
+    /* === Custom Modals === */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1050;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 500px;
+      padding: 1rem;
+      position: relative;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: none;
+    }
+
+    .modal-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    .modal-body {
+      margin-top: 0.75rem;
+      max-height: 60vh; 
+      overflow-y: auto;   
+    }
+
+    .custom-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* === Lists === */
+    .list-group {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list-group-item {
+      background: #f9f9f9;
+      padding: 10px 15px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .list-group-item.text-muted {
+      color: #888;
+    }
+
+    .btn-custom {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline-primary-custom {
+      background: transparent;
+      border: 1px solid #0a6966;
+      color: #0a6966;
+    }
+
+    .btn-outline-primary-custom:hover {
+      background: #0a6966;
+      color: #fff;
+    }
+
+    .btn-secondary-custom {
+      background: #6c757d;
+      color: #fff;
+    }
+
+    .btn-danger-custom {
+      background: #dc3545;
+      color: #fff;
+    }
+
+    .logout-rect-btn {
+      border-radius: 4px;
+      min-width: 120px;
+      height: 44px;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0 24px;
+      box-shadow: none;
+    }
+
+    /* === Media Query === */
+    @media (max-width: 760px) {
+      .header-wrapper {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        padding: 15px 20px;
+      }
+
+      .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .search-box {
+        width: 100%;
+        order: -1;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
+  <div class="header-wrapper">
+    <div class="header-actions">
+      <form class="search-box">
+        <input type="text" class="search-input padding-end-5" placeholder="Search" />
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </form>
+
+      <button class="download-btn">Download</button>
+
+      <button id="notificationBtn" class="icon-button" title="Notifications" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="unreadCountBadge"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill custom-bg-danger"
+          style="font-size: 0.75em; display: none">0</span>
+      </button>
+      <!-- User Profile Button -->
+      <button class="icon-button" title="User Profile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <!-- Logout Button -->
+      <button id="logoutBtn" class="icon-button" title="Logout" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+          <line x1="12" y1="2" x2="12" y2="12"></line>
+        </svg>
+      </button>
+
+      <!-- Notification Modal -->
+      <div class="modal" id="notificationModal">
+        <div class="modal-content rounded-4 padding-3">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Notifications</h5>
+            <button type="button" class="custom-close-btn" aria-label="Close" onclick="closeNotificationModal()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="12" fill="#0A5D6B" />
+                <path d="M8 8L16 16M16 8L8 16" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div id="unreadSection">
+              <h6>Unread <span id="unreadSectionCount" class="badge custom-bg-danger margin-start-1">0</span></h6>
+              <ul id="unreadList" class="list-group margin-bottom-3"></ul>
+            </div>
+            <div id="readSection">
+              <h6>Read</h6>
+              <ul id="readList" class="list-group"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logout Modal -->
+      <div class="modal" id="logoutModal">
+        <div class="modal-content rounded-4 padding-3">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Logout</h5>
+            <button type="button" class="custom-close-btn" aria-label="Close" onclick="closeLogoutModal()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="12" fill="#0A5D6B" />
+                <path d="M8 8L16 16M16 8L8 16" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p style="font-size: 1.35rem; font-weight: 500; color: #333; margin-bottom: 20px;">
+              Are you sure you want to logout?
+            </p>
+            <div class="d-flex justify-content-between" style="gap: 18px;">
+              <button class="btn-secondary-custom logout-rect-btn" onclick="closeLogoutModal()">Cancel</button>
+              <button class="btn-danger-custom logout-rect-btn" onclick="window.location.href='/logout'">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+   
+
+  <script>
+    function openModal(id) {
+        console.log("Modal Clicked")
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeNotificationModal() {
+      document.getElementById("notificationModal").classList.remove("show");
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logoutModal").classList.remove("show");
+    }
+
+    document.getElementById("notificationBtn").onclick = function () {
+      openModal("notificationModal");
+    };
+
+    document.getElementById("logoutBtn").onclick = function () {
+      openModal("logoutModal");
+    };
+
+    // 
+    window.onclick = function (event) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach((modal) => {
+        if (event.target === modal) modal.classList.remove("show");
+      });
+    };
+
+    // ====== Loyalty Notifications AJAX ======
+    function getReadIds() {
+      try {
+        return JSON.parse(localStorage.getItem("readLoyaltyIds") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setReadIds(ids) {
+      localStorage.setItem("readLoyaltyIds", JSON.stringify(ids));
+    }
+
+    function renderAjaxNotifications() {
+      var unreadList = document.getElementById("unreadList");
+      var readList = document.getElementById("readList");
+      var unreadSectionCount = document.getElementById("unreadSectionCount");
+      var unreadCountBadge = document.getElementById("unreadCountBadge");
+      console.log("Fetching loyalty notifications... START");
+      fetch("/api/loyalty_notifications")
+        .then((res) => res.json())
+        .then(function (data) {
+          var readIds = getReadIds();
+          var unread = data.filter((n) => !readIds.includes(n.person_id));
+          var read = data.filter((n) => readIds.includes(n.person_id));
+
+          // --- Unread --- 
+          unreadList.innerHTML = "";
+          if (unread.length === 0) {
+            unreadList.innerHTML =
+              '<li class="list-group-item text-muted">No unread notifications.</li>';
+          } else {
+            unread.forEach(function (n) {
+              var li = document.createElement("li");
+              li.className =
+                "list-group-item d-flex justify-content-between align-items-center";
+              li.innerHTML = `<span><b>${n.person_id}</b> <b>${n.person_name}</b> Location: <span class="badge bg-success">${n.location}</span> Of Loyalty Program Visited at: ${n.timestamp})</span>
+                <button class="btn-outline-primary-custom btn-custom mark-read-btn">Mark as read</button>`;
+              li.querySelector(".mark-read-btn").onclick = function () {
+                // console.log("Mark as read clicked")
+                var ids = getReadIds();
+                ids.push(n.person_id);
+                setReadIds(ids);
+                renderAjaxNotifications();
+              };
+              unreadList.appendChild(li);
+            });
+          }
+
+          // --- Read ---
+          readList.innerHTML = "";
+          if (read.length === 0) {
+            readList.innerHTML =
+              '<li class="list-group-item text-muted">No read notifications.</li>';
+          } else {
+            read.forEach(function (n) {
+              var li = document.createElement("li");
+              li.className = "list-group-item";
+              li.innerHTML = `<b>${n.person_id}</b> was <span class="badge bg-secondary">${n.status}</span> (Visits: ${n.visit_count})`;
+              readList.appendChild(li);
+            });
+          }
+
+          // --- Badge Update ---
+          unreadSectionCount.textContent = unread.length;
+          if (unread.length > 0) {
+            unreadCountBadge.textContent = unread.length;
+            unreadCountBadge.style.display = "inline-block";
+          } else {
+            unreadCountBadge.style.display = "none";
+          }
+        })
+        .catch((err) => console.error("Fetch error:", err));
+      console.log("Fetching loyalty notifications... END");
+    }
+
+    function updateNotificationUI(data) {
+  var unreadList = document.getElementById("unreadList");
+  var readList = document.getElementById("readList");
+  var unreadSectionCount = document.getElementById("unreadSectionCount");
+  var unreadCountBadge = document.getElementById("unreadCountBadge");
+
+  var readIds = getReadIds();
+  var unread = data.filter((n) => !readIds.includes(n.person_id));
+  var read = data.filter((n) => readIds.includes(n.person_id));
+
+  // --- Unread ---
+  unreadList.innerHTML = "";
+  unread.forEach(function (n) {
+    var li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between";
+
+    li.innerHTML = `<span><b>${n.person_id}</b> ${n.person_name} at ${n.location}</span>
+      <button class="btn-outline-primary-custom btn-custom">Mark as read</button>`;
+
+    li.querySelector("button").onclick = function () {
+      var ids = getReadIds();
+      ids.push(n.person_id);
+      setReadIds(ids);
+      updateNotificationUI(data);
+    };
+
+    unreadList.appendChild(li);
+  });
+
+  // Badge
+  unreadSectionCount.textContent = unread.length;
+  unreadCountBadge.textContent = unread.length;
+  unreadCountBadge.style.display = unread.length ? "inline-block" : "none";
+}
+    // ====== Button Events ======
+    document.getElementById("notificationBtn").onclick = function () {
+      renderAjaxNotifications();
+      openModal("notificationModal");
+    };
+
+    document.getElementById("logoutBtn").onclick = function () {
+      openModal("logoutModal");
+    };
+
+    // ====== Initial badge load ======
+    renderAjaxNotifications();
+
+
+  </script>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const socket = io();
+
+  socket.on('connect', function () {
+    console.log("Connected to server via Socket.IO");
+  });
+
+  socket.on('new_notifications', function (data) {
+    console.log("Live notifications received:", data);
+
+    updateNotificationUI(data); // reuse your UI logic
+  });
+</script>
+</body>
